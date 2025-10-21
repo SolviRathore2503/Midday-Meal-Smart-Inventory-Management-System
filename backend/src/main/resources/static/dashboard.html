@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - School Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>School Inventory Dashboard</h1>
+            <button id="logoutBtn">Logout</button>
+            <p id="userInfo">Welcome, <span id="usernameDisplay"></span></p>
+        </header>
+
+        <section id="alerts">
+            <h2>Alerts</h2>
+            <div id="lowStockAlert" class="alert"></div>
+            <div id="expiredAlert" class="alert"></div>
+        </section>
+
+        <section>
+            <h2>Inventory</h2>
+            <button id="refreshBtn">Refresh</button>
+            <table id="inventoryTable">
+                <thead>
+                    <tr><th>ID</th><th>Item</th><th>Quantity</th><th>Unit</th><th>Expiry</th><th>Low Threshold</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Add/Update Stock</h2>
+            <form id="stockForm">
+                <input type="hidden" id="itemId">
+                <input type="text" id="itemName" placeholder="Item Name (e.g., Rice)">
+                <input type="number" id="quantity" placeholder="Quantity" min="0">
+                <input type="text" id="unit" placeholder="Unit (e.g., kg)" value="kg">
+                <input type="date" id="expiryDate">
+                <input type="number" id="lowThreshold" placeholder="Low Threshold" value="10" min="1">
+                <button type="submit">Add/Update</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Log Daily Usage</h2>
+            <form id="usageForm">
+                <select id="usageItemId">
+                    <option value="">Select Item</option>
+                </select>
+                <input type="number" id="quantityUsed" placeholder="Quantity Used" min="1">
+                <select id="staffId">
+                    <option value="">Select Staff</option>
+                    <option value="1">Admin (ID:1)</option>
+                    <option value="2">Staff User (ID:2)</option>
+                </select>
+                <button type="submit">Log Usage</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Recent Usage Logs</h2>
+            <input type="date" id="usageDateFilter">
+            <button id="filterUsageBtn">Filter by Date</button>
+            <table id="usageTable">
+                <thead>
+                    <tr><th>ID</th><th>Item</th><th>Quantity Used</th><th>Date</th><th>Staff</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUser ();
+            loadInventory();
+            loadAlerts();
+            loadUsageLogs();
+            loadItemOptions();
+            document.getElementById('refreshBtn').addEventListener('click', loadInventory);
+            document.getElementById('filterUsageBtn').addEventListener('click', filterUsageByDate);
+            document.getElementById('stockForm').addEventListener('submit', handleStockSubmit);
+            document.getElementById('usageForm').addEventListener('submit', handleUsageSubmit);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        });
+    </script>
+</body>
+</html>

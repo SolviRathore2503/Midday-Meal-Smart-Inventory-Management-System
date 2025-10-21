@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - School Inventory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>School Inventory - Staff Dashboard</h1>
+            <button id="logoutBtn">Logout</button>
+            <p id="userInfo">Welcome, <span id="usernameDisplay"></span></p>
+        </header>
+
+        <!-- Inventory Section (Read-only) -->
+        <section>
+            <h2>Inventory</h2>
+            <button id="refreshBtn">Refresh</button>
+            <table id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Expiry</th>
+                        <th>Low Threshold</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- Log Daily Usage -->
+        <section>
+            <h2>Log Daily Usage</h2>
+            <form id="usageForm">
+                <select id="usageItemId">
+                    <option value="">Select Item</option>
+                </select>
+                <input type="number" id="quantityUsed" placeholder="Quantity Used" min="1">
+                <button type="submit">Log Usage</button>
+            </form>
+        </section>
+
+        <!-- Recent Usage Logs -->
+        <section>
+            <h2>Recent Usage Logs</h2>
+            <input type="date" id="usageDateFilter">
+            <button id="filterUsageBtn">Filter by Date</button>
+            <table id="usageTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Quantity Used</th>
+                        <th>Date</th>
+                        <th>Staff</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </div>
+
+    <!-- Staff JS -->
+    <script src="staff-script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUser();
+            loadInventory();
+            loadItemOptions();
+            loadUsageLogs();
+
+            document.getElementById('refreshBtn').addEventListener('click', loadInventory);
+            document.getElementById('filterUsageBtn').addEventListener('click', filterUsageByDate);
+            document.getElementById('usageForm').addEventListener('submit', handleUsageSubmit);
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        });
+    </script>
+</body>
+</html>
